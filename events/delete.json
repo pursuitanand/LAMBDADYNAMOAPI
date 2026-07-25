@@ -1,0 +1,7 @@
+{
+  "path": "/delete",
+  "httpMethod": "DELETE",
+  "queryStringParameters": { "employee_id": "1" },
+  "body": null,
+  "isBase64Encoded": false
+}

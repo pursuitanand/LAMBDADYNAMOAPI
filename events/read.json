@@ -1,0 +1,7 @@
+{
+  "path": "/read",
+  "httpMethod": "GET",
+  "queryStringParameters": { "employee_id": "1" },
+  "body": null,
+  "isBase64Encoded": false
+}

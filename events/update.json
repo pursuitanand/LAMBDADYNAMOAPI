@@ -1,0 +1,7 @@
+{
+  "path": "/update",
+  "httpMethod": "PUT",
+  "queryStringParameters": { "employee_id": "1" },
+  "body": "{\"department\": \"Platform\"}",
+  "isBase64Encoded": false
+}

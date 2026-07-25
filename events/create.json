@@ -1,0 +1,7 @@
+{
+  "path": "/create",
+  "httpMethod": "POST",
+  "queryStringParameters": null,
+  "body": "{\"employee_id\": \"1\", \"name\": \"Ada Lovelace\", \"department\": \"Engineering\"}",
+  "isBase64Encoded": false
+}

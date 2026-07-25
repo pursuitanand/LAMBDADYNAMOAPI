@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Simple Lambda REST API performing CRUD operations against a DynamoDB
+  table, exposed via API Gateway as /create /read /update /delete.
+
+Parameters:
+  TableName:
+    Type: String
+    Default: employee-details
+  PrimaryKeyName:
+    Type: String
+    Default: employee_id
+  LogLevel:
+    Type: String
+    Default: INFO
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+    Runtime: python3.12
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref TableName
+        PRIMARY_KEY: !Ref PrimaryKeyName
+        LOG_LEVEL: !Ref LogLevel
+
+Resources:
+  EmployeeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Ref TableName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: !Ref PrimaryKeyName
+          AttributeType: S
+      KeySchema:
+        - AttributeName: !Ref PrimaryKeyName
+          KeyType: HASH
+
+  EmployeeApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src.app.lambda_handler
+      CodeUri: .
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TableName
+      Events:
+        CreateApi:
+          Type: Api
+          Properties:
+            Path: /create
+            Method: POST
+        ReadApi:
+          Type: Api
+          Properties:
+            Path: /read
+            Method: GET
+        UpdateApi:
+          Type: Api
+          Properties:
+            Path: /update
+            Method: PUT
+        DeleteApi:
+          Type: Api
+          Properties:
+            Path: /delete
+            Method: DELETE
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the deployed API
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  FunctionName:
+    Value: !Ref EmployeeApiFunction
+  TableNameOutput:
+    Value: !Ref EmployeeTable
